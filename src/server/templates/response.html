@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteQ Pro - Payment Status</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        .success {
+            color: #4CAF50;
+        }
+        .error {
+            color: #F44336;
+        }
+        h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background-color: #3498DB;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="successContent" style="display: none;">
+            <div class="icon success">✓</div>
+            <h1 class="success">Payment Successful!</h1>
+            <p>
+                Thank you for upgrading to EliteQ Pro! Your premium features have been activated.
+                <br>
+                You can now enjoy all premium benefits in your Discord server.
+            </p>
+        </div>
+        <div id="errorContent" style="display: none;">
+            <div class="icon error">✗</div>
+            <h1 class="error" id="errorMessage">Payment Failed</h1>
+            <p>
+                There was an issue with your payment. Please try again or contact support if the problem persists.
+            </p>
+        </div>
+        
+        <a href="https://discord.gg/YMcZm2yJhd" class="btn">Return to Discord</a>
+    <script>
+        // Get payment status from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const success = urlParams.get('success') === 'true';
+        const error = urlParams.get('error') || 'Payment Failed';
+        
+        // Show appropriate content
+        document.getElementById('successContent').style.display = success ? 'block' : 'none';
+        document.getElementById('errorContent').style.display = success ? 'none' : 'block';
+        document.getElementById('errorMessage').textContent = error;
+        
+        // Auto close window after 5 seconds if payment is successful
+        if (success) {
+            setTimeout(() => {
+                window.close();
+            }, 5000);
+        }
+    </script>
+    </script>
+</body>
+</html>
